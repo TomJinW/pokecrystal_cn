@@ -66,7 +66,7 @@ GiveShuckle:
 	ret
 
 SpecialShuckleOT:
-	db_w "诚儿@"
+	db_w "狂热迷@" ;db_w "诚儿@"
 
 SpecialShuckleNickname:
 	db_w "尼斯@"

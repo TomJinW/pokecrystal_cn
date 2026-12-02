@@ -15,6 +15,10 @@ DEF FEMALE EQU 1
 ; G/S version ID: 0 = Gold, 1 = Silver (used by checkver)
 ; Mystery Gift uses incremented values 1 and 2
 DEF GS_VERSION EQU 0
+; CHS: localization version number, shown on the options menu's CANCEL line
+; (engine/menus/options_menu.asm, StringOptions)
+DEF CHS_VERSION EQUS "160" ;v160
+
 ; Pokémon Pikachu 2, a step counter / virtual pet device (used by Mystery Gift)
 DEF POKEMON_PIKACHU_2_VERSION EQU 3
 DEF RESERVED_GAME_VERSION EQU 4

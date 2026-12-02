@@ -140,7 +140,7 @@ StringOptions:
 	next "打印浓度"
 	next "菜单说明"
 	next "边框       类型"
-	next $69, "151      结束@" ; v151
+	next $69, "{CHS_VERSION}      结束@" ; version: CHS_VERSION in constants/misc_constants.asm
 
 GetOptionPointer:
 	jumptable .Pointers, wJumptableIndex
