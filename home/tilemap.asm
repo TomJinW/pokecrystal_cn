@@ -248,7 +248,7 @@ GetShortHPPal::
 	cp (HP_BAR_SHORT_LENGTH_PX * 50 / 100) ; 24?
 	ret nc
 	inc d ; HP_YELLOW
-	cp (HP_BAR_SHORT_LENGTH_PX * 32 / 100) ; 10?
+	cp 7 ; 7 of 32 pixels (21.9%), the nearest to 10 of 48 (20.8%)
 	ret nc
 	inc d ; HP_RED
 	ret
