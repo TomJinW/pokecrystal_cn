@@ -506,6 +506,8 @@ SavePlayerData:
 	ld de, sPlayerData
 	ld bc, wPlayerDataEnd - wPlayerData
 	call CopyBytes
+	ld de, sPlayerData + (wMap1Object - wPlayerData) + MAPOBJECT_SCRIPT_POINTER ; CHS
+	farcall WriteUSObjectScripts
 	ld hl, wCurMapData
 	ld de, sCurMapData
 	ld bc, wCurMapDataEnd - wCurMapData
@@ -567,6 +569,8 @@ SaveBackupPlayerData:
 	ld de, sBackupPlayerData
 	ld bc, wPlayerDataEnd - wPlayerData
 	call CopyBytes
+	ld de, sBackupPlayerData + (wMap1Object - wPlayerData) + MAPOBJECT_SCRIPT_POINTER ; CHS
+	farcall WriteUSObjectScripts
 	ld hl, wCurMapData
 	ld de, sBackupCurMapData
 	ld bc, wCurMapDataEnd - wCurMapData

@@ -875,3 +875,6 @@ DFS_C_2E_L::
 INCBIN "gfx/dfs/ChineseFonts_2E_L.bin"
 DFS_C_2E_H::
 INCBIN "gfx/dfs/ChineseFonts_2E_H.bin"
+
+INCLUDE "engine/overworld/refresh_object_scripts.asm"
+INCLUDE "engine/overworld/us_object_scripts.asm"
