@@ -984,6 +984,7 @@ Intro_PlacePlayerSprite:
 	const TITLESCREENOPTION_RESTART
 	const TITLESCREENOPTION_UNUSED
 	const TITLESCREENOPTION_RESET_CLOCK
+	const TITLESCREENOPTION_US_SAVE_LANGUAGE ; CHS
 DEF NUM_TITLESCREENOPTIONS EQU const_value
 
 IntroSequence:
@@ -1047,6 +1048,7 @@ StartTitleScreen:
 	dw IntroSequence
 	dw IntroSequence
 	dw ResetClock
+	dw USSaveLanguage ; CHS
 
 .TitleScreen:
 	farcall _TitleScreen
@@ -1194,6 +1196,14 @@ TitleScreenMain:
 	cp  D_UP + B_BUTTON + SELECT
 	jr z, .delete_save_data
 
+; CHS: the language menu for saves: Left + B + Select (only these).
+	ldh a, [hClockResetTrigger]
+	cp $34
+	jr z, .check_clock_reset
+	ld a, [hl]
+	cp D_LEFT + B_BUTTON + SELECT
+	jr z, .us_save_language
+
 ; To bring up the clock reset dialog:
 
 ; Hold Down + B + Select to initiate the sequence.
@@ -1262,6 +1272,10 @@ TitleScreenMain:
 	inc [hl]
 	ret
 
+.us_save_language
+	ld a, TITLESCREENOPTION_US_SAVE_LANGUAGE
+	jr .done
+
 .reset_clock
 	ld a, TITLESCREENOPTION_RESET_CLOCK
 	ld [wTitleScreenSelectedOption], a
@@ -1295,6 +1309,10 @@ DeleteSaveData:
 
 ResetClock:
 	farcall _ResetClock
+	jp Init
+
+USSaveLanguage: ; CHS
+	farcall USSaveLanguageMenu
 	jp Init
 
 UpdateTitleTrailSprite: ; unreferenced

@@ -85,6 +85,8 @@ Else
 ds 6
 endc
 sENGMark:: db
+sUSSaveLanguage:: ds 2 ; CHS: US_SAVE_* and its complement (see engine/overworld/us_object_scripts.asm)
+sUSSaveMagikarpUnit:: ds 2 ; CHS: US_MAGIKARP_* (the unit of the Magikarp record in the save, in the backup)
 
 SECTION "Save", SRAM
 
