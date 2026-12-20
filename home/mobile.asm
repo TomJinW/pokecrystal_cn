@@ -332,7 +332,7 @@ InstantDie::
 	ld [hli],a
 	ld [hl],a
 .skipDying
-	pop af
 	pop hl
+	pop af
 	ret
 ENDC
