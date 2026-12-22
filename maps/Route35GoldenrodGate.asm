@@ -28,7 +28,14 @@ RandyScript:
 	writetext Route35GoldenrodGatePlayerReceivedAMonWithMailText
 	playsound SFX_KEY_ITEM
 	waitsfx
+; CHS: the English names with the English Pokémon names setting
+	callasm .CheckMonNamesSetting
+	iftrue .original_names
 	givepoke SPEAROW, 10, NO_ITEM, GiftSpearowName, GiftSpearowOTName
+	sjump .got_spearow
+.original_names
+	givepoke SPEAROW, 10, NO_ITEM, GiftSpearowNameENG, GiftSpearowOTNameENG
+.got_spearow
 	givepokemail GiftSpearowMail
 	setevent EVENT_GOT_KENYA
 .alreadyhavekenya
@@ -62,6 +69,15 @@ RandyScript:
 	closetext
 	end
 
+.CheckMonNamesSetting:
+	xor a
+	ld [wScriptVar], a
+	ld a, [wEngPKMNNameMark]
+	cp 1
+	ret nz
+	ld [wScriptVar], a
+	ret
+
 GiftSpearowMail:
 	db FLOWER_MAIL
 	db_w "其实，黑暗洞穴还"
@@ -72,6 +88,15 @@ GiftSpearowName:
 
 GiftSpearowOTName:
 	db_w "裕司@"
+
+	db 0 ; unused
+
+; ("@" apart: the text import tools replace the whole strings)
+GiftSpearowNameENG:
+	db "KENYA", "@"
+
+GiftSpearowOTNameENG:
+	db "RANDY", "@"
 
 	db 0 ; unused
 
