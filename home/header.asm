@@ -56,6 +56,12 @@ SECTION "joypad", ROM0[$0060]
 	jp Joypad
 
 
+; Kept out of the main home section, which is nearly full.
+SECTION "Software Clock", ROM0[$0063]
+
+INCLUDE "home/software_clock.asm"
+
+
 SECTION "Header", ROM0[$0100]
 
 Start::
