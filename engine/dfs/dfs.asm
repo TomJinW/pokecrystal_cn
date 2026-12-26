@@ -667,11 +667,19 @@ _dfsUnion::
 
 StaticSingleCode:
 	pop hl
+; no attribute with DFS_VRAM_LIMIT_NOATTR, as SingleCodeDrawMap: hl is not in
+; wTilemap then (the printer's buffer: the write went into wDFSCache)
+	ld b, a
+	ld a, [wDFSVramLimit]
+	bit DFS_VRAM_LIMIT_NOATTR_BIT, a
+	ld a, b
+	jr nz, .no_attr
 	ld bc, wAttrmap - wTilemap
 	add hl, bc
 	res OAM_TILE_BANK, [hl]
 	ld bc, wTilemap - wAttrmap
 	add hl, bc
+.no_attr
 	ld [hli], a
 	call PrintLetterDelay
 	pop de
