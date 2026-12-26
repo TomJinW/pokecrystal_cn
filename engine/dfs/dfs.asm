@@ -1092,7 +1092,7 @@ FindFreeDfsCacheEng:
 .v1only
 	inc a                            ; wDFSFreeEng 是清除状态？
 	jr z, .v1only_2
-	cp a, DFS_TILENO_VRAM0_START - 1 ; wDFSFreeEng 在 v1 范围内？
+	cp a, DFS_TILENO_VRAM0_START ; wDFSFreeEng 在 v1 范围内？ (a = slot = wDFSFreeEng + 1: $7f is the last of VRAM1)
 	jr c, .hitFreeEng
 	ld a, DFS_MASK_CLEAR             ; 不在范围内，清除标记
 	ld [wDFSFreeEng], a
@@ -1103,7 +1103,7 @@ FindFreeDfsCacheEng:
 .v0only
 	inc a                            ; wDFSFreeEng 是清除状态？
 	jr z, .v0only_2
-	cp a, DFS_TILENO_VRAM0_START - 1 ; wDFSFreeEng 在 v0 范围内？
+	cp a, DFS_TILENO_VRAM0_START ; wDFSFreeEng 在 v0 范围内？ (with - 1, slot $7f of VRAM1 passed)
 	jr nc, .hitFreeEng
 	ld a, DFS_MASK_CLEAR             ; 不在范围内，清除标记
 	ld [wDFSFreeEng], a
