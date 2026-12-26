@@ -923,6 +923,7 @@ LoadGreenPage:
 	ld a, b
 	ld [wNamedObjectIndex], a
 	call GetItemName
+	or 1 ; CHS: nz = there is an item (GetItemName's own flags are z for TM01)
 	ret
 
 .Item:
