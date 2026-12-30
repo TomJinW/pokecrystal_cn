@@ -666,17 +666,10 @@ TryLoadSaveData:
 	and a
 	jr z, .backup
 
+	call LoadENGMark ; CHS
+
 	ld a, BANK(sPlayerData)
 	call OpenSRAM
-
-	ld a, [sENGMark]
-	cp 1
-	ld a, 0
-	jr nz, .CHS
-	ld a, 1
-.CHS
-	ld [wEngPKMNNameMark], a
-
 	ld hl, sPlayerData + wStartDay - wPlayerData
 	ld de, wStartDay
 	ld bc, 8
@@ -693,6 +686,8 @@ TryLoadSaveData:
 	ld a, [wSaveFileExists]
 	and a
 	jr z, .corrupt
+
+	call LoadENGMark ; CHS
 
 	ld a, BANK(sBackupPlayerData)
 	call OpenSRAM
@@ -714,6 +709,21 @@ TryLoadSaveData:
 	call CopyBytes
 	call ClearClock
 	ret
+
+LoadENGMark:
+; CHS: the name language switch, a single copy outside the main and the backup
+; save: read with either of them (only 1 is English). SaveOptions writes it in
+; the bank of sOptions (free there too), not in BANK(sENGMark)
+	ld a, BANK(sOptions)
+	call OpenSRAM
+	ld a, [sENGMark]
+	cp 1
+	ld a, 0
+	jr nz, .CHS
+	ld a, 1
+.CHS
+	ld [wEngPKMNNameMark], a
+	jp CloseSRAM
 
 INCLUDE "data/default_options.asm"
 
