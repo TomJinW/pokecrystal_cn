@@ -17,7 +17,7 @@ DEF FEMALE EQU 1
 DEF GS_VERSION EQU 0
 ; CHS: localization version number, shown on the options menu's CANCEL line
 ; (engine/menus/options_menu.asm, StringOptions)
-DEF CHS_VERSION EQUS "201" ;v201
+DEF CHS_VERSION EQUS "202" ;v202
 
 ; Pokémon Pikachu 2, a step counter / virtual pet device (used by Mystery Gift)
 DEF POKEMON_PIKACHU_2_VERSION EQU 3
