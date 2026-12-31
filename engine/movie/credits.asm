@@ -353,6 +353,12 @@ ParseCredits:
 	call .get
 	ld [wCreditsTimer], a
 
+; Let a pending palette update go first. It takes up a whole VBlank, and the
+; text has only three before Credits_PrepBGMapUpdate, one per screen third.
+	ldh a, [hCGBPalUpdate]
+	and a
+	call nz, DelayFrame
+
 	xor a
 	ldh [hBGMapThird], a
 	ld a, 1
